@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - SENA Califica</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div class="contenedor-login">
+        <div class="tarjeta-login">
+            <h1>SENA Califica</h1>
+            <form id="formulario-registro">
+                <div class="grupo-formulario">
+                    <input type="text" class="control-formulario" placeholder="Nombre completo" required>
+                </div>
+                <div class="grupo-formulario">
+                    <input type="email" class="control-formulario" placeholder="Correo electrónico" required>
+                </div>
+                <div class="grupo-formulario">
+                    <input type="password" class="control-formulario" placeholder="Contraseña" required>
+                </div>
+                <div class="grupo-formulario">
+                    <input type="password" class="control-formulario" placeholder="Confirmar contraseña" required>
+                </div>
+                <div class="grupo-formulario">
+                    <label>Tipo de cuenta</label>
+                    <div class="grupo-radio">
+                        <div class="opcion-radio">
+                            <input type="radio" id="instructor" name="tipo-cuenta" value="instructor" checked>
+                            <label for="instructor">Instructor</label>
+                        </div>
+                        <div class="opcion-radio">
+                            <input type="radio" id="coordinador" name="tipo-cuenta" value="coordinador">
+                            <label for="coordinador">Coordinador</label>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primario" style="width: 100%;">Registrarse</button>
+            </form>
+            <div class="pie-login">
+                <a href="index.html" id="ir-login">¿Ya tienes una cuenta? Iniciar sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/autenticacion.js"></script>
+    <script src="js/utilidades.js"></script>
+</body>
+</html>

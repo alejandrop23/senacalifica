@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENA Califica</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div class="contenedor-login">
+        <div class="tarjeta-login">
+            <h1>SENA Califica</h1>
+            <form id="formulario-login">
+                <div class="grupo-formulario">
+                    <input type="email" class="control-formulario" placeholder="Correo electrónico" required>
+                </div>
+                <div class="grupo-formulario">
+                    <input type="password" class="control-formulario" placeholder="Contraseña" required>
+                </div>
+                <div class="grupo-checkbox">
+                    <input type="checkbox" id="recordar">
+                    <label for="recordar">Recordarme</label>
+                </div>
+                <button type="submit" class="btn btn-primario" style="width: 100%;">Iniciar sesión</button>
+            </form>
+            <div class="pie-login">
+                <a href="#" id="olvide-contrasena">¿Olvidaste tu contraseña?</a>
+                <p>¿Nuevo en SENA Califica? Crea tu cuenta como instructor o coordinador para comenzar a optimizar tu gestión académica.</p>
+                <a href="registro.html" id="ir-registro">Registrarse</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/autenticacion.js"></script>
+    <script src="js/utilidades.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal - SENA Califica</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div id="dashboard">
+        <div class="contenedor">
+            <!-- Barra lateral -->
+            <div class="barra-lateral">
+                <div class="logo">
+                    <h1>SENA Califica</h1>
+                </div>
+                <ul class="menu">
+                    <li><a href="#" class="enlace-menu activo" data-pagina="pagina-dashboard">Panel Principal</a></li>
+                    <li><a href="#" class="enlace-menu" data-pagina="pagina-subir-archivo">Subir Archivo</a></li>
+                    <li><a href="#" class="enlace-menu" data-pagina="pagina-vista-fichas">Vista de Fichas</a></li>
+                    <li><a href="#" class="enlace-menu" data-pagina="pagina-reportes">Reportes</a></li>
+                    <li><a href="#" class="enlace-menu" data-pagina="pagina-configuracion">Configuración</a></li>
+                    <li><a href="#" id="enlace-salir">Cerrar Sesión</a></li>
+                </ul>
+            </div>
+
+            <!-- Contenido Principal -->
+            <div class="contenido-principal">
+                <!-- Encabezado -->
+                <div class="encabezado">
+                    <div class="barra-busqueda">
+                        <input type="text" id="entrada-busqueda" placeholder="Buscar...">
+                    </div>
+                    <div class="perfil-usuario">
+                        <div id="avatar-usuario">MR</div>
+                        <span id="nombre-usuario">Maria Rodriguez</span>
+                    </div>
+                </div>
+
+                <!-- Sección Panel Principal -->
+                <div id="pagina-dashboard" class="seccion-pagina activa">
+                    <h1>Panel Principal</h1>
+                    
+                    <div class="contenedor-estadisticas" id="contenedor-estadisticas">
+                        <!-- Las estadísticas se cargan dinámicamente -->
+                    </div>
+                    
+                    <div class="tarjeta">
+                        <h2>Alertas de Riesgo Académico</h2>
+                        <div id="alertas-riesgo">
+                            <!-- Las alertas se cargan dinámicamente -->
+                        </div>
+                    </div>
+                    
+                    <div class="tarjeta">
+                        <h2>Recomendaciones Generadas por IA</h2>
+                        <div id="recomendaciones-ia">
+                            <!-- Las recomendaciones se cargan dinámicamente -->
+                        </div>
+                    </div>
+                    
+                    <div class="tarjeta">
+                        <h2>Fichas Recientes</h2>
+                        <table id="tabla-fichas-recientes">
+                            <!-- La tabla se carga dinámicamente -->
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sección Subir Archivo -->
+                <div id="pagina-subir-archivo" class="seccion-pagina">
+                    <h1>Subir Nuevo Archivo de Ficha</h1>
+                    
+                    <div class="tarjeta">
+                        <div class="zona-arrastrar" id="zona-arrastrar">
+                            <p>Arrastra y suelta tu archivo Excel aquí, o</p>
+                            <button class="btn btn-primario" id="examinar-archivos">Examinar Archivos</button>
+                            <input type="file" id="entrada-archivo" accept=".xlsx, .xls" style="display: none;">
+                        </div>
+                        <p>Formatos soportados: .xlsx, .xls (Máximo 10MB)</p>
+                    </div>
+                    
+                    <div class="tarjeta">
+                        <h2>Estado de Subida</h2>
+                        <p id="estado-subida">No se ha seleccionado ningún archivo. Por favor, sube un archivo para comenzar el procesamiento.</p>
+                    </div>
+                    
+                    <div class="tarjeta">
+                        <h2>Análisis y Recomendaciones de IA</h2>
+                        <p id="analisis-ia">Las recomendaciones de IA aparecerán aquí después de procesar tu archivo.</p>
+                        <p>Esto puede incluir sugerencias de calidad de datos, posibles errores o alertas de riesgo académico.</p>
+                    </div>
+                </div>
+
+                <!-- Sección Vista de Fichas -->
+                <div id="pagina-vista-fichas" class="seccion-pagina">
+                    <h1>Vista General de Fichas</h1>
+                    
+                    <div class="contenedor-estadisticas" id="contenedor-estadisticas-fichas">
+                        <!-- Las estadísticas se cargan dinámicamente -->
+                    </div>
+                    
+                    <div class="tarjeta">
+                        <h2>Fichas Pendientes de Revisión</h2>
+                        <table id="tabla-revisiones-pendientes">
+                            <!-- La tabla se carga dinámicamente -->
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sección Reportes -->
+                <div id="pagina-reportes" class="seccion-pagina">
+                    <h1>Panel de Reportes</h1>
+                    
+                    <div class="tarjeta">
+                        <h2>Generar Nuevo Reporte</h2>
+                        <div class="grupo-formulario">
+                            <label for="tipo-reporte">Tipo de Reporte</label>
+                            <select id="tipo-reporte" class="control-formulario">
+                                <option value="">Selecciona un tipo de reporte</option>
+                                <option value="riesgo-academico">Riesgo Académico</option>
+                                <option value="resumen-asistencia">Resumen de Asistencia</option>
+                                <option value="progreso-ficha">Resumen de Progreso de Ficha</option>
+                                <option value="auditoria-calidad">Auditoría de Calidad de Datos</option>
+                            </select>
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="fecha-fin">Fecha Final</label>
+                            <input type="date" id="fecha-fin" class="control-formulario">
+                        </div>
+                        <div class="acciones-formulario">
+                            <button class="btn btn-primario" id="generar-reporte">Generar Reporte</button>
+                            <button class="btn btn-secundario" id="reiniciar-filtros">Reiniciar Filtros</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tarjeta">
+                        <h2>Reportes Recientes</h2>
+                        <table id="tabla-reportes">
+                            <!-- La tabla se carga dinámicamente -->
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sección Configuración -->
+                <div id="pagina-configuracion" class="seccion-pagina">
+                    <h1>Perfil del Instructor</h1>
+                    
+                    <div class="tarjeta">
+                        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                            <div id="avatar-perfil" style="width: 60px; height: 60px; border-radius: 50%; background-color: #3498db; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 24px; margin-right: 15px;">MR</div>
+                            <div>
+                                <h2>Maria Rodriguez</h2>
+                                <p>Instructor Principal</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grupo-formulario">
+                            <label>CORREO ELECTRÓNICO</label>
+                            <p>maria.rodriguez@sena.edu.co</p>
+                        </div>
+                        
+                        <div class="grupo-formulario">
+                            <label>DEPARTAMENTO</label>
+                            <p>Tecnología e Innovación</p>
+                        </div>
+                        
+                        <div class="grupo-formulario">
+                            <label>ID DE EMPLEADO</label>
+                            <p>SENA-1001</p>
+                        </div>
+                        
+                        <div class="grupo-formulario">
+                            <label>ÚLTIMO INICIO DE SESIÓN</label>
+                            <p id="ultimo-inicio">2023-10-26 10:30 AM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tarjeta">
+                        <h2>Editar Perfil</h2>
+                        <div class="grupo-formulario">
+                            <label for="nombre-completo">Nombre Completo</label>
+                            <input type="text" id="nombre-completo" class="control-formulario" value="Maria Rodriguez">
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="correo">Correo Electrónico</label>
+                            <input type="email" id="correo" class="control-formulario" value="maria.rodriguez@sena.edu.co">
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="telefono">Número de Teléfono</label>
+                            <input type="tel" id="telefono" class="control-formulario" value="+57 310 123 4567">
+                        </div>
+                        <div class="acciones-formulario">
+                            <button class="btn btn-exito" id="guardar-perfil">Guardar Cambios</button>
+                            <button class="btn btn-primario" id="cambiar-contrasena-btn">Cambiar Contraseña</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Cambiar Contraseña -->
+                <div id="modal-cambiar-contrasena" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+                    <div class="tarjeta" style="width: 90%; max-width: 500px;">
+                        <h2>Cambiar Contraseña</h2>
+                        <div class="grupo-formulario">
+                            <label for="contrasena-actual">Contraseña Actual</label>
+                            <input type="password" id="contrasena-actual" class="control-formulario" placeholder="Ingresa tu contraseña actual">
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="nueva-contrasena">Nueva Contraseña</label>
+                            <input type="password" id="nueva-contrasena" class="control-formulario" placeholder="Ingresa tu nueva contraseña">
+                        </div>
+                        <div class="grupo-formulario">
+                            <label for="confirmar-contrasena">Confirmar Nueva Contraseña</label>
+                            <input type="password" id="confirmar-contrasena" class="control-formulario" placeholder="Confirma tu nueva contraseña">
+                        </div>
+                        <div class="acciones-formulario">
+                            <button class="btn btn-exito" id="guardar-contrasena">Guardar Cambios</button>
+                            <button class="btn btn-secundario" id="cancelar-contrasena">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utilidades.js"></script>
+    <script src="datos/datos-ejemplo.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/subida-archivos.js"></script>
+    <!-- Modal Chatbot IA -->
+<div id="modal-chatbot-ia" style="display: none; position: fixed; bottom: 20px; right: 20px; width: 350px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 1000;">
+    <div class="encabezado-chatbot" style="background: #3498db; color: white; padding: 15px; border-radius: 10px 10px 0 0;">
+        <h3 style="margin: 0;">Asistente IA SENA</h3>
+        <button id="cerrar-chatbot" style="background: none; border: none; color: white; font-size: 20px; position: absolute; right: 15px; top: 10px; cursor: pointer;">×</button>
+    </div>
+    <div id="chat-mensajes" style="height: 300px; overflow-y: auto; padding: 15px;">
+        <div class="mensaje-ia">
+            <strong>Asistente IA:</strong> Hola, soy tu asistente IA. ¿En qué puedo ayudarte hoy?
+        </div>
+    </div>
+    <div style="padding: 15px; border-top: 1px solid #eee;">
+        <input type="text" id="input-chat" placeholder="Escribe tu pregunta..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+        <button id="enviar-chat" style="width: 100%; margin-top: 10px; padding: 10px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">Enviar</button>
+    </div>
+</div>
+
+<!-- Botón flotante del chatbot -->
+<button id="boton-chatbot" style="position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: #3498db; color: white; border: none; border-radius: 50%; font-size: 24px; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.2); z-index: 999;">
+    IA
+</button>
+
+<script src="js/ia-asistente.js"></script>
+<script src="js/ia-procesamiento.js"></script>
+<script src="js/ia-interfaz.js"></script>
+</body>
+</html>
